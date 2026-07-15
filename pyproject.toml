@@ -1,0 +1,56 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "etax-xml-generator"
+version = "0.1.0"
+description = "Generate National Tax Agency (NTA) e-Tax .xtx XML from tax data and validate it against the official XSD schema set."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [{ name = "Taiga Hinokihara" }]
+keywords = ["e-tax", "nta", "xml", "xsd", "japan", "tax", "xtx"]
+classifiers = [
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business :: Financial",
+    "Typing :: Typed",
+]
+dependencies = [
+    "lxml>=5.0",
+    "xmlschema>=3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+    "mypy>=1.10",
+]
+
+[project.scripts]
+etax-xml-generator = "etax_xml_generator.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["etax_xml_generator"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "C4", "RUF"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["etax_xml_generator"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unused_ignores = true
+files = ["etax_xml_generator"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
