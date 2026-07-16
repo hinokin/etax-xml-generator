@@ -9,7 +9,17 @@
 
 Built by a native Japanese software engineer to solve the part of this problem that is actually hard: correctly interpreting dense Japanese technical specifications and honoring the strict element-ordering and namespace discipline that the NTA schemas require.
 
-> **Status:** 🚧 In active development. The project skeleton, tooling, and CI are in place (this milestone). The validated form pipeline is built up form-by-form in the milestones that follow — see [Roadmap](#roadmap).
+> **Status:** 🚧 In active development. Project skeleton, tooling, CI, and the **XSD validation layer** are in place. A minimal `RSH0050` instance is **validated against the official NTA schema** end to end (locally, where the schemas are provided — see [About the schemas](#about-the-schemas--licensing)). The generation pipeline (domain → mapping → builder) is being built next — see [Roadmap](#roadmap).
+
+### Where things stand (honest status)
+
+| Area | State |
+| --- | --- |
+| Package, tooling, CI (ruff · mypy strict · pytest) | ✅ Done |
+| Validation layer (lax schema load, rich errors, form resolution) | ✅ Done |
+| Minimal instance validates against the official NTA XSD | ✅ Proven (locally) |
+| Domain models · mapping · XML builder | ⏳ Next (see Roadmap) |
+| CLI generation pipeline · sample output | ⏳ Not yet wired |
 
 ---
 
@@ -91,10 +101,12 @@ etax-xml-generator/
 
 ## Engineering notes
 
-A few non-obvious realities discovered while working through the official schemas — the kind of detail that only surfaces once you actually build against them:
+A few non-obvious realities discovered — and **verified in code against the official schemas** — the kind of detail that only surfaces once you actually build against them:
 
 - **The official NTA schemas are not strictly XSD-1.0 conformant.** A strict validator rejects them (`illegal restriction` on a derived group), so schemas are loaded in `xmlschema`'s lax build mode; instance validation itself stays strict.
-- **The `.xtx` document root is `DATA`**, an envelope wrapping the form plus catalog and metadata. Individual form files define reusable *groups*, so validation targets the root (`R*`) schema that declares the global element.
+- **The `.xtx` document root is `DATA`**, an envelope wrapping the form plus a catalog and a taxpayer-metadata block. Individual form files define reusable *groups*, so validation targets the root (`R*`) schema that declares the global element.
+- **A child element's namespace follows where its *type* is defined, not its parent.** `ZEIMUSHO/zeimusho_CD` lives in the *general* namespace (its type is in `General.xsd`), while `TETSUZUKI/procedure_CD` lives in the *shohi* namespace (defined inline in the form). Getting this wrong fails validation in a way that looks like a "missing element".
+- **`CATALOG` requires an element from the RDF namespace** (`xsd:any`, `processContents="lax"`), and the form body carries the common `FormAttribute` group (`softNM` / `sakuseiNM` / `sakuseiDay` required).
 - **`elementFormDefault="qualified"`** makes element order and namespace prefixes structurally required, not cosmetic.
 
 ---
