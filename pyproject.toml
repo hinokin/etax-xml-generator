@@ -51,6 +51,12 @@ strict = true
 warn_unused_ignores = true
 files = ["etax_xml_generator"]
 
+# xmlschema and lxml do not ship type information; treat their imports as untyped
+# rather than failing the strict gate on third-party libraries.
+[[tool.mypy.overrides]]
+module = ["xmlschema.*", "lxml.*"]
+ignore_missing_imports = true
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
