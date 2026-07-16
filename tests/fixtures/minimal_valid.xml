@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<DATA xmlns="http://xml.e-tax.nta.go.jp/XSD/shohi" xmlns:gen="http://xml.e-tax.nta.go.jp/XSD/general">
+  <RSH0050 id="R1" VR="2.0">
+    <CATALOG id="C1">
+      <rdf:Description xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"/>
+    </CATALOG>
+    <CONTENTS id="CT1">
+      <IT id="IT1" VR="1.5">
+        <ZEIMUSHO ID="Z1">
+          <gen:zeimusho_CD>06101</gen:zeimusho_CD>
+        </ZEIMUSHO>
+        <NOZEISHA_ID ID="NI1">1234567890123</NOZEISHA_ID>
+        <NOZEISHA_NM ID="NN1">ヒノキ商事株式会社</NOZEISHA_NM>
+        <NOZEISHA_ADR ID="NA1">兵庫県神戸市中央区１－１－１</NOZEISHA_ADR>
+        <TETSUZUKI ID="T1">
+          <procedure_CD>RSH0050</procedure_CD>
+        </TETSUZUKI>
+      </IT>
+      <SHD010 VR="1.0" softNM="HINOKI e-Tax Generator" sakuseiNM="ヒノキ商事株式会社" sakuseiDay="2026-07-16"/>
+    </CONTENTS>
+  </RSH0050>
+</DATA>
